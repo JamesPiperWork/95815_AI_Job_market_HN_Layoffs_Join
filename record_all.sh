@@ -44,7 +44,34 @@ need() {
 # ------------------------------------------------------------------ opener / closer
 seg_open() {
     stage O1 "AI JOB MARKET  Team 2  pipeline walkthrough"
-    echo "   Salaries (CSV)  |  Hacker News 'Who is hiring?' (JSON)  |  Layoffs (CSV)  |  HN x Layoffs join"
+    # pipeline map: every number is counted from the databases when this screen loads
+    local q='psql -U postgres -d ai_jobs -Atc' s h l j n
+    s=$(docker exec de-postgres $q "SELECT concat_ws('|', (SELECT to_char(count(*),'FM9,999') FROM m2_ai_salaries.raw_jobs),
+          (SELECT to_char(count(*),'FM9,999') FROM m2_ai_salaries.cleaned_jobs), (SELECT to_char(count(*),'FM9,999') FROM m3_ai_salaries.country_summary),
+          (SELECT to_char(count(*),'FM9,999') FROM m3_ai_salaries.us_city_summary))")
+    h=$(docker exec hn-postgres $q "SELECT concat_ws('|', (SELECT to_char(raw_posts::int,'FM9,999') FROM staging.hn_counts),
+          (SELECT to_char(count(*),'FM9,999') FROM clean.hn_postings), (SELECT to_char(count(*),'FM9,999') FROM serve.hn_company_summary))")
+    l=$(docker exec de-postgres $q "SELECT concat_ws('|', (SELECT to_char(count(*),'FM9,999') FROM raw.layoffs),
+          (SELECT to_char(count(*),'FM9,999') FROM clean.layoffs), (SELECT to_char(count(*),'FM9,999') FROM serve.layoff_companies_2025_26))")
+    j=$(docker exec de-postgres $q "SELECT concat_ws('|', to_char(count(*) FILTER (WHERE hn_posts > 0),'FM9,999'),
+          to_char(count(*) FILTER (WHERE ai_role_posts_after > 0),'FM9,999')) FROM serve.q3_layoff_hiring")
+    n() { echo "$1" | cut -d'|' -f"$2"; }
+    local top='  +-------------------+   +-------+     +-------+     +----------------------------+'
+    local row='  | %-17s |-->| %5s |---->| %5s |---->| %-26s |%s
+'
+    local jb='+------------------------+'
+    echo  '   SOURCE                   RAW           CLEAN         SERVE'
+    echo  "$top"
+    printf "$row" 'Salaries     CSV'  "$(n "$s" 1)" "$(n "$s" 2)" "$(n "$s" 3) countries, $(n "$s" 4) US cities" ''
+    echo  "$top"
+    printf "$row" 'Hacker News  JSON' "$(n "$h" 1)" "$(n "$h" 2)" "$(n "$h" 3) companies" '--+'
+    echo  "$top  |   $jb"
+    printf "%-${#top}s  +-->| %-22s |
+" '                          (MongoDB)' 'JOIN  (Question 3)'
+    printf '%s  |   | %-22s |
+' "$top" "$(n "$j" 1) found on HN"
+    printf "$row" 'Layoffs      CSV'  "$(n "$l" 1)" "$(n "$l" 2)" "$(n "$l" 3) companies" "$(printf -- '--+   | %-22s |' "$(n "$j" 2) AI role after layoff")"
+    echo  "$top      $jb"
     echo
     cmd "docker ps"
     docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
