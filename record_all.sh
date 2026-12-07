@@ -122,7 +122,12 @@ seg_hn() {
 
 # ------------------------------------------------------------------ LAYOFFS
 seg_layoffs() {
-    stage L1 "LAYOFFS  raw file, then the load script running"
+    stage L0 "LAYOFFS  the source (opens in your browser: show the Kaggle page, then come back)"
+    echo "   https://www.kaggle.com/datasets/swaptr/layoffs-2022"
+    open "https://www.kaggle.com/datasets/swaptr/layoffs-2022"
+    pause
+
+    stage L1"LAYOFFS  raw file, then the load script running"
     cmd "head -3 layoffs.csv"
     head -3 "$LAY_DIR/layoffs.csv" | fit
     echo

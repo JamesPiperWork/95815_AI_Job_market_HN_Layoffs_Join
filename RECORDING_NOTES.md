@@ -82,9 +82,13 @@ Retake one segment: `bash record_all.sh salary` (or `hn`, `layoffs`, `join`).
 
 ## Layoffs
 
+**L0** — browser opens the Kaggle dataset page; show it, return to the terminal
+
+> Our third dataset is the Layoffs dataset from Kaggle, compiled from Layoffs.fyi, which tracks layoffs reported by outlets like Bloomberg and TechCrunch. It gives us the layoff side of our third question: which companies laid people off in 2025 and 2026, and their industry and funding stage.
+
 **L1** — first rows of the CSV, then the load script
 
-> Our third dataset is the Layoffs dataset from Kaggle, compiled from Layoffs.fyi. The raw file has 4,675 layoff events and 11 columns. Notice the counts are stored as decimals like 1500.0, dates are month/day/year text, and many fields are empty. We load it with every column stored as text and no constraints, so no record can be rejected or changed on load. The script fails if the loaded row count does not match the file, and here it matches: 4,675 rows.
+> The raw file has 4,675 layoff events and 11 columns. Notice the counts are stored as decimals like 1500.0, dates are month/day/year text, and many fields are empty. We load it with every column stored as text and no constraints, so no record can be rejected or changed on load. The script fails if the loaded row count does not match the file, and here it matches: 4,675 rows.
 
 **L2** — four quality tables
 
