@@ -1,0 +1,84 @@
+Pager usage is off.
+Null display is "(null)".
+=== J1: funnel, all layoff companies ===
+ layoff_companies | with_followup_time | found_on_hn | posted_after_layoff | posted_ai_role_after | posted_ai_role_or_adjacent_after 
+------------------+--------------------+-------------+---------------------+----------------------+----------------------------------
+              569 |                569 |          44 |                  19 |                    6 |                               12
+(1 row)
+
+=== J2: match types ===
+   match_type   | hn_keys 
+----------------+---------
+ exact_key      |      39
+ manual_variant |      10
+(2 rows)
+
+=== J3: companies that posted an AI role after their last layoff ===
+  company  |    industry    |    stage_group     | last_layoff_date | first_ai_role_post_after | days_to_first_ai_post | ai_role_posts_after | posts_after | shut_down 
+-----------+----------------+--------------------+------------------+--------------------------+-----------------------+---------------------+-------------+-----------
+ Justworks | HR             | Unknown            | 2025-02-10       | 2026-11-03               |                   631 |                   1 |           6 | f
+ Okta      | Security       | Public (Post-IPO)  | 2025-02-04       | 2026-10-05               |                   608 |                   1 |           1 | f
+ Redfin    | Real Estate    | Public (Post-IPO)  | 2025-02-12       | 2025-04-03               |                    50 |                   1 |           1 | f
+ Refurbed  | Retail         | Growth (Series C+) | 2025-02-06       | 2026-03-03               |                   390 |                   1 |           1 | f
+ Riskified | Retail         | Public (Post-IPO)  | 2025-02-19       | 2026-07-09               |                   505 |                   1 |           1 | f
+ Rivian    | Transportation | Public (Post-IPO)  | 2026-06-16       | 2026-10-06               |                   112 |                   1 |           1 | f
+(6 rows)
+
+=== J4: by funding stage (read the counts before the percentages) ===
+      stage_group      | n_companies | found_on_hn | posted_after | posted_ai_role_after | pct_of_all | pct_of_found_on_hn 
+-----------------------+-------------+-------------+--------------+----------------------+------------+--------------------
+ Public (Post-IPO)     |         164 |          23 |           10 |                    4 |        2.4 |               17.4
+ Growth (Series C+)    |         121 |          10 |            4 |                    1 |        0.8 |               10.0
+ Early (Seed-Series B) |         105 |           3 |            0 |                    0 |        0.0 |                0.0
+ Unknown               |          99 |           7 |            5 |                    1 |        1.0 |               14.3
+ Acquired / Subsidiary |          66 |           1 |            0 |                    0 |        0.0 |                0.0
+ Private Equity        |          14 |           0 |            0 |                    0 |        0.0 |             (null)
+(6 rows)
+
+=== J5: by industry (read the counts before the percentages) ===
+    industry    | n_companies | found_on_hn | posted_after | posted_ai_role_after | pct_of_all 
+----------------+-------------+-------------+--------------+----------------------+------------
+ Retail         |          32 |           4 |            3 |                    2 |        6.3
+ Security       |          34 |           3 |            2 |                    1 |        2.9
+ Transportation |          26 |           2 |            1 |                    1 |        3.8
+ HR             |          11 |           2 |            1 |                    1 |        9.1
+ Real Estate    |           7 |           2 |            1 |                    1 |       14.3
+ Finance        |          63 |           3 |            1 |                    0 |        0.0
+ Consumer       |          59 |           5 |            2 |                    0 |        0.0
+ Other          |          48 |           5 |            0 |                    0 |        0.0
+ Crypto         |          32 |           1 |            0 |                    0 |        0.0
+ Marketing      |          27 |           1 |            0 |                    0 |        0.0
+ Food           |          26 |           0 |            0 |                    0 |        0.0
+ AI             |          23 |           2 |            2 |                    0 |        0.0
+ Data           |          22 |           3 |            2 |                    0 |        0.0
+ Healthcare     |          20 |           1 |            1 |                    0 |        0.0
+ Hardware       |          18 |           5 |            0 |                    0 |        0.0
+ Media          |          15 |           0 |            0 |                    0 |        0.0
+ Sales          |          12 |           0 |            0 |                    0 |        0.0
+ Energy         |          12 |           1 |            1 |                    0 |        0.0
+ Product        |          12 |           1 |            0 |                    0 |        0.0
+ Education      |          11 |           0 |            0 |                    0 |        0.0
+ Support        |          11 |           1 |            0 |                    0 |        0.0
+ Manufacturing  |          11 |           0 |            0 |                    0 |        0.0
+ Travel         |           8 |           0 |            0 |                    0 |        0.0
+ Logistics      |           8 |           0 |            0 |                    0 |        0.0
+ Recruiting     |           6 |           0 |            0 |                    0 |        0.0
+ Infrastructure |           4 |           1 |            1 |                    0 |        0.0
+ Aerospace      |           3 |           1 |            1 |                    0 |        0.0
+ Fitness        |           3 |           0 |            0 |                    0 |        0.0
+ Legal          |           3 |           0 |            0 |                    0 |        0.0
+ Construction   |           1 |           0 |            0 |                    0 |        0.0
+ (missing)      |           1 |           0 |            0 |                    0 |        0.0
+(31 rows)
+
+=== J6: the posts behind J3, for checking ===
+  company  |  hn_company_raw   | last_layoff_date | posted_date | days_after_last_layoff |                               role_title                               |                     link                      
+-----------+-------------------+------------------+-------------+------------------------+------------------------------------------------------------------------+-----------------------------------------------
+ Justworks | Justworks         | 2025-02-10       | 2026-11-03  |                    631 | Engineering Managers, DevSecOps, Applied AI, etc. / Senior Data Scient | https://news.ycombinator.com/item?id=50346890
+ Okta      | Okta              | 2025-02-04       | 2026-10-05  |                    608 | Senior Product Manager, Auth0 AI and Identity Products (Auth0)         | https://news.ycombinator.com/item?id=49968954
+ Redfin    | Redfin            | 2025-02-12       | 2025-04-03  |                     50 | Software Developer II / Staff Engineer / Sr Engineer / Sr Data Analyst | https://news.ycombinator.com/item?id=43572132
+ Refurbed  | Refurbed          | 2025-02-06       | 2026-03-03  |                    390 | Senior Data Scientist                                                  | https://news.ycombinator.com/item?id=47229724
+ Riskified | Riskified         | 2025-02-19       | 2026-07-09  |                    505 | DevSecOps Engineer - https://grnh.se/dwbg99mr2us / Backend Engineer -  | https://news.ycombinator.com/item?id=48842857
+ Rivian    | Rivian Automotive | 2026-06-16       | 2026-10-06  |                    112 | Senior AI infra, Machine Learning Egineer                              | https://news.ycombinator.com/item?id=49976516
+(6 rows)
+
