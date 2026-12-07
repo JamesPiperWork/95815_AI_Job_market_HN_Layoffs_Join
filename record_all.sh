@@ -219,6 +219,8 @@ case "${1:-all}" in
     hn)      seg_hn ;;
     layoffs) seg_layoffs ;;
     join)    seg_join ;;
-    *) echo "usage: bash record_all.sh [all|salary|hn|layoffs|join]"; exit 1 ;;
+    intro)   need hn-postgres hn-mongo; seg_open ;;
+    outro)   seg_close ;;
+    *) echo "usage: bash record_all.sh [all|intro|salary|hn|layoffs|join|outro]"; exit 1 ;;
 esac
 clear; echo; echo "   Done. Stop the recording."
