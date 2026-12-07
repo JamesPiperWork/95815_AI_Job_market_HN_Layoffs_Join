@@ -127,7 +127,7 @@ seg_layoffs() {
     open "https://www.kaggle.com/datasets/swaptr/layoffs-2022"
     pause
 
-    stage L1"LAYOFFS  raw file, then the load script running"
+    stage L1 "LAYOFFS  raw file, then the load script running"
     cmd "head -3 layoffs.csv"
     head -3 "$LAY_DIR/layoffs.csv" | fit
     echo
